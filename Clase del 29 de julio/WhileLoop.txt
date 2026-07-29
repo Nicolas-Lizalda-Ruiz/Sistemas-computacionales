@@ -1,0 +1,37 @@
+//int i = 1;
+//int sum = 0;
+
+//while (i <= 100)
+//sum += i;
+//i++;
+
+(START)
+@i
+M=1
+@sum
+M=0
+
+(CHECK)
+@i
+D=M
+@100
+D=D-A
+@END
+D;JGT
+
+(WHILELOOP)
+@WHILELOOP
+@i
+D=M
+@sum
+M=D+M
+@i
+M=M+1
+@CHECK
+0;JMP
+
+
+
+(END)
+@END
+0;JMP

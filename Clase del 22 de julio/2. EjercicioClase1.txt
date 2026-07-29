@@ -1,0 +1,38 @@
+//Programa en ensamblador que prende pixeles con 1 y los apaga con 0
+//START -   -   -   -   -   -   -   -   -   -   -   -   -
+(START)
+@KBD
+D=M
+@48
+D=D-A
+@OFF
+D;JEQ
+
+@KBD
+D=M
+@49
+D=D-A
+@ON
+D;JEQ
+
+@START
+0;JMP
+//START -   -   -   -   -   -   -   -   -   -   -   -   -
+
+
+//ON -   -   -   -   -   -   -   -   -   -   -   -   -
+(ON)
+@SCREEN
+M=-1
+@START
+0;JMP
+//ON -   -   -   -   -   -   -   -   -   -   -   -   -
+
+
+//OFF -   -   -   -   -   -   -   -   -   -   -   -   -
+(OFF)
+@SCREEN
+M=0
+@START
+0;JMP
+//OFF -   -   -   -   -   -   -   -   -   -   -   -   -

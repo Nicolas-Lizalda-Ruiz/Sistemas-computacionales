@@ -1,0 +1,26 @@
+//int a = 10;
+//int b = 5;
+//int* p;
+//p = &a;
+//b = *p;
+
+@10
+D=A
+@a
+M=D
+
+@5
+D=A
+@b
+M=D
+
+@a
+D=M
+@p
+M=D
+
+@p
+A=M
+D=M
+@b
+M=D

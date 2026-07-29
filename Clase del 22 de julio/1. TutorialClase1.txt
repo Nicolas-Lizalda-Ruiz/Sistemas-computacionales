@@ -1,0 +1,27 @@
+//si el computador detecta una tecla presionada debe encender el primer grupo
+//de pixeles de la pantalla (16 bits)
+//
+//Si no hay tecla presionada entonces se apagan los pixeles
+
+(START) //Esto es una etiqueta
+@KBD
+//lo de arriba es la posición en la memoria donde se guardan los inputs de teclado
+D=M //Asigna el valor del input guardado en memoria
+@OFF
+D;JEQ //Revisar la documentacion para encontrar los tipos de saltos (los ifs)
+//Revisa si D es igual a 0, si lo es entonces apaga y reinicia las instrucciones,
+//si no, entonces sigue a prender los grupitos de pixeles
+
+(ON) //Esto es una etiqueta
+@SCREEN
+M=-1 //Prende pixeles
+@START
+0;JMP
+//lo de arriba realiza un salto a la etiqueta de start
+
+(OFF) //Esto es una etiqueta
+@SCREEN
+M=0 //Apaga pixeles
+@START
+0;JMP
+//lo de arriba realiza un salto a la etiqueta de start
