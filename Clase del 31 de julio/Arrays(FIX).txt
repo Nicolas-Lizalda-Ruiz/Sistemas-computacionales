@@ -1,0 +1,93 @@
+//int arr[] = {1, 20, 13, 24, 55, 96, 87, 83, 98, 102};
+//int sum = 0;
+
+//for (int j = 0; j < 10; j++) {
+//    sum = sum + arr[j];
+//}
+
+@sum
+M=0
+@j
+M=0
+
+
+@array1
+M=1
+
+@20
+D=A
+@array2
+M=D
+
+@13
+D=A
+@array3
+M=D
+
+@24
+D=A
+@array4
+M=D
+
+@55
+D=A
+@array4
+M=D
+
+@96
+D=A
+@array4
+M=D
+
+@87
+D=A
+@array4
+M=D
+
+@83
+D=A
+@array4
+M=D
+
+@98
+D=A
+@array4
+M=D
+
+@102
+D=A
+@array4
+M=D
+
+int j = 0
+while(J<10)
+{
+    sum = sum +arr[j]
+    j++
+}
+
+(WHILE)
+//Posicion de J actual del ciclo
+@j
+//Se guarda la posicion
+D=M //Se va al comienzo del arreglo
+@array
+//Se va a la posicion en el arreglo del ciclo
+A=D+A //Se guarda el valor de la posicion de RAM
+D=M //Se accede a la posicion de RAM donde se suma
+@sum
+//Se Suma
+M=D+M
+
+//Se accede a la
+@j
+M=M+1
+D=M
+@10
+D=D-A
+@WHILE
+D;JGT
+
+(END)
+@END
+0;JMP

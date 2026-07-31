@@ -1,42 +1,65 @@
 //int result = 0;
 
-//int sum(int a, int b)
-//{
-//   return a + b;
+//int sum(int a, int b) {
+//    return a + b;
 //}
 
-//int main()
-//{
+//int main() {
 //    result = sum(3, 4);
 //}
+//Los argumentos se pasan en R0, R1, R2, etc.
+//El valor de retorno se pasa en R0.
+//La dirección de retorno se guarda en R15.
+//Las variables temporales adicionales pueden usar R13 y R14.
 
-// int result = 0;
-(START)
+//"Variables"
 @result
-M=0
 
-(LOAD)
 @3
 D=A
 @a
+M=D
+@R0
 M=D
 
 @4
 D=A
 @b
 M=D
+@R1
+M=D
 
-// int sum(int a, int b) { return a + b; }
-(SUM)
-@a
+
+//"MAIN" - - - - - - - - - - - - - -
+//first the finalizing position is declared in R15
+@RETURN_FROM_SUM
+D=A
+@R15
+M=D
+
+//Proceeds with the sum
+@SUM
+0;JMP
+
+(RETURN_FROM_SUM) //Finalizes the sum by assigning it to the intentional variable
+@R0
 D=M
-@b
-D=D+M
-
-// int main() { result = sum( 3 , 4 ) }
 @result
 M=D
 
-(END)
+(END) //"Stops" the program
 @END
+0;JMP
+//"MAIN" - - - - - - - - - - - - - -
+
+//"SUM" - - - - - - - - - - - - - -
+(SUM)
+//Sum The values in R0 and R1 into R0
+@R1
+D=M
+@R0
+M=D+M
+//Get the return position from R15 and jump to it
+@R15
+A=M
 0;JMP
