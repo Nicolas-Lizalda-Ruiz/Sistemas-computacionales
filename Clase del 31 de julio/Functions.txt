@@ -1,0 +1,42 @@
+//int result = 0;
+
+//int sum(int a, int b)
+//{
+//   return a + b;
+//}
+
+//int main()
+//{
+//    result = sum(3, 4);
+//}
+
+// int result = 0;
+(START)
+@result
+M=0
+
+(LOAD)
+@3
+D=A
+@a
+M=D
+
+@4
+D=A
+@b
+M=D
+
+// int sum(int a, int b) { return a + b; }
+(SUM)
+@a
+D=M
+@b
+D=D+M
+
+// int main() { result = sum( 3 , 4 ) }
+@result
+M=D
+
+(END)
+@END
+0;JMP
